@@ -1,0 +1,64 @@
+# ---- 环境与密钥 ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+cookies*.txt
+secrets/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+dist/
+build/
+
+# ---- Node / 前端 ----
+node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+
+# ---- 数据（原始与中间数据不入库，样例与 fixture 除外）----
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+!data/processed/*.example.*
+data/sample/*
+!data/sample/.gitkeep
+data/sample/fixture_*
+!data/sample/fixture_*.csv
+!data/sample/fixture_*.json
+
+# ---- 模型产物与日志 ----
+models/**/artifacts/
+models/**/*.pkl
+models/**/*.joblib
+*.log
+logs/
+tmp/
+.cache/
+
+# ---- 系统 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
