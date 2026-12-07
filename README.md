@@ -1,129 +1,83 @@
-# 数智蓝海 · Marine Economy
+# 岗位看板 · C 全栈工程师
 
-《数智蓝海——基于多源异构大数据融合与可解释机器学习的广东省海洋交通运输业发展趋势预测及智能预警平台》
-
-> 本文件是 **main 分支的公共说明**，由执行经理 M 维护。
-> 各开发分支根目录的 `README.md` 是岗位看板，与 main 的公共 README 冲突时以本文件为准。
+> 本文件是 `feature/platform-system` 分支的岗位看板，由执行经理 M 维护。
+> 公共说明以 main 分支 `README.md` 为准；任务权威版本见 `docs/tasks/S1/PLATFORM.md`。
+> 业务提交不得修改本文件。
 
 ## 1. 项目背景
 
-广东省是海洋经济与港口运输大省。项目拟围绕**海洋交通运输业**，融合官方统计数据、企业经营活动、招投标、专利与招聘等多源异构数据，构建可复现、可解释的趋势预测与风险预警平台。
+《数智蓝海——基于多源异构大数据融合与可解释机器学习的广东省海洋交通运输业发展趋势预测及智能预警平台》。
 
-当前处于 **S1（第 1—2 天）：项目初始化与可行性验证**。S2 及以后阶段尚未获得授权，不得提前实施。
+项目暂定研究广东省海洋交通运输业，优先预测**港口货物吞吐量未来 1—3 个月趋势**并做风险预警。正式赛题、产业口径与 AI 使用要求待所有者提供并核实。
 
-## 2. 研究问题
+## 2. 你的角色
 
-- 核心目标：预测**广东省港口货物吞吐量**未来 1—3 个月的趋势。
-- 候选先行指标：招投标数量/金额、专利数量、招聘数量、涉海企业数量等（可用性待 S1 实测）。
-- 风险预警：在预测基础上给出风险等级与原因，阈值仅允许在训练/验证期标定。
+- 角色：C 全栈工程师
+- 分支：`feature/platform-system`
+- 工作目录：`C:/Users/suhang/Projects/marine/marine-platform`（独立 worktree）
+- 技术栈：FastAPI、Vue 3、TypeScript、ECharts；Docker 可选
+- 当前阶段：**S1（第 1—2 天）最小应用骨架**
+- 授权范围：S1。未收到正式指令不得开展 S2。
 
-> 正式赛题、产业口径与 AI 使用要求待项目所有者提供并核实。在核实前，所有结论均为**待验证假设**。
+## 3. 开始前必读
 
-## 3. 目标与原则
+1. `AGENTS.md`（协作规则）
+2. `README.md`（公共说明）
+3. `contracts/api_contract.md`（接口契约 v0.1）
+4. `docs/DEVELOPMENT_RULES.md`
+5. `docs/tasks/S1/PLATFORM.md`（任务权威版本）
 
-1. **真实**：数据、来源、实验与精度必须可核验；禁止伪造。
-2. **可复现**：每条结论附带复现命令、环境与测试证据。
-3. **可解释**：模型输出需能说明驱动因素与不确定性。
-4. **工程完整**：数据、算法、平台三层可独立运行并可集成。
+先核对分支：`git status` 与 `git branch --show-current` 应分别为干净、`feature/platform-system`。
 
-## 4. 总体架构
+## 4. 任务（S1）
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│  前端 Vue 3 + TypeScript + ECharts（产业总览/企业画像/       │
-│  先行指标/趋势预测/风险预警）                                 │
-└───────────────────────────┬──────────────────────────────────┘
-                            │ HTTP /api/v1
-┌───────────────────────────▼──────────────────────────────────┐
-│  FastAPI 后端（health / overview / enterprises / indicators / │
-│  features / forecasts / warnings / model-metrics）            │
-└───────────────┬──────────────────────────────┬───────────────┘
-                │                              │
-      ┌─────────▼─────────┐          ┌─────────▼─────────┐
-      │  MySQL 指标/企业库 │          │ 模型产物与预测 JSON │
-      └─────────▲─────────┘          └─────────▲─────────┘
-                │                              │
-      ┌─────────┴─────────┐          ┌─────────┴─────────┐
-      │ 采集 + Spark ETL   │  ──────► │ 特征/训练/评估/预测 │
-      └───────────────────┘          └───────────────────┘
-```
-
-## 5. 目录结构
-
-| 路径 | 用途 |
-| --- | --- |
-| `config/` | 配置模板（不含真实凭据） |
-| `data/raw` `interim` `processed` `sample` | 数据分层；原始数据默认不入库 |
-| `crawler/` | 采集与解析脚本 |
-| `spark_etl/` | PySpark 清洗与特征加工 |
-| `database/schema/` | MySQL 建表与迁移脚本 |
-| `models/{features,training,evaluation,forecasting,warning}` | 特征、训练、评估、预测、预警 |
-| `backend/` `frontend/` | FastAPI 服务与 Vue 应用 |
-| `scripts/` | 一键运行与运维脚本 |
-| `tests/{data,models,backend,frontend}` | 分层测试 |
-| `contracts/` | 数据/模型/接口契约（v0.1） |
-| `docs/` | 章程、需求、架构、路线图、规范、决策、风险与报告 |
-| `docs/tasks/S1/` | 三份权威任务书 |
-| `docs/reports/S1/` | 各岗位与经理阶段报告 |
-
-## 6. 角色与协作
-
-| 角色 | 分支 | 技术栈 | 授权目录 |
-| --- | --- | --- | --- |
-| M 执行经理 | `main` | Git、集成与验收 | 公共规范、契约、`docs/`、main 集成 |
-| A 数据工程师 | `feature/data-engineering` | Python、Requests/Scrapy、Spark、MySQL | `crawler/` `spark_etl/` `database/` `data/` `tests/data/` |
-| B 算法工程师 | `feature/algorithm-modeling` | Pandas、SciPy、SARIMA、XGBoost/LightGBM、SHAP | `models/` `tests/models/` |
-| C 全栈工程师 | `feature/platform-system` | FastAPI、Vue 3、TypeScript、ECharts | `backend/` `frontend/` `tests/backend/` `tests/frontend/` |
-
-协作流程：
-
-1. 开发者在各自分支/worktree 完成工作，提交并推送自己的分支。
-2. 通知 M 检查差异与测试。
-3. M 按任务 cherry-pick 业务提交到 main，测试通过后推送。
-4. 开发者 `git fetch origin && git merge origin/main` 同步，禁止重写远程历史。
-5. 未经 M 验收，任何人不得直接向 main 推送。
-
-详见 `docs/DEVELOPMENT_RULES.md` 与 `AGENTS.md`。
-
-## 7. 路线图（仅 S1 已授权）
-
-| 阶段 | 时间 | 内容 |
+| 编号 | 任务 | 交付 |
 | --- | --- | --- |
-| S1 | 第 1—2 天 | 初始化与可行性验证 |
-| S2 | 第 3—7 天 | 核心模块与数据采集 |
-| S3 | 第 8—11 天 | 数据治理与模型初步集成 |
-| S4 | 第 12—14 天 | 预测预警与系统功能 |
-| S5 | 第 15—17 天 | 优化、创新实验与性能评价 |
-| S6 | 第 18—19 天 | 联调测试与报告 |
-| S7 | 第 20—21 天 | 交付与答辩 |
+| C-S1-01 | 系统设计 | 五模块导航与数据流、页面结构、API 依赖映射 |
+| C-S1-02 | 后端骨架 | FastAPI + `GET /api/v1/health`、路由结构、配置、异常响应、测试 |
+| C-S1-03 | 前端骨架 | Vue 3 + TS 导航与占位、health 状态、加载/空/错误/演示状态 |
+| C-S1-04 | 最小联调 | 前后端启动、健康接口、CORS、生产构建、最小测试与证据 |
 
-## 8. 运行方法
+详见 `docs/tasks/S1/PLATFORM.md`。
 
-各模块的运行方法由对应负责人在模块 README 中给出。公共环境基线见 `requirements.txt`。
+## 5. 交付物
+
+1. 后端与前端骨架。
+2. 接口设计映射。
+3. 运行说明（命令、端口、环境）。
+4. 构建与测试证据（命令输出、截图/日志）。
+5. `docs/reports/S1/PLATFORM_REPORT.md`。
+
+## 6. 权限与边界
+
+- 允许修改：`backend/`、`frontend/`、`tests/backend/`、`tests/frontend/`、`docs/reports/S1/PLATFORM_REPORT.md`。
+- 禁止：修改 `contracts/`、`docs/`（除自己报告外）与分支根 `README.md`；硬编码真实数据库凭据；展示虚构真实指标。
+- 契约变更须向 M 申请。
+
+## 7. 验收
+
+- `GET /api/v1/health` 可访问，数据库未配置时如实返回 `not_configured`。
+- 前端可启动且 `npm run build` 成功。
+- 没有真实数据时清晰提示；不伪造业务数据。
+
+## 8. Git 流程
 
 ```bash
-# 1. 创建虚拟环境（Python 3.10+）
-python -m venv .venv
-.venv\Scripts\activate        # Windows
-pip install -r requirements.txt
-
-# 2. 配置环境变量（复制模板，不要提交真实值）
-copy .env.example .env
-
-# 3. 运行测试（示例）
-python -m pytest tests -q
+git status
+git branch --show-current        # feature/platform-system
+git add <files>
+git commit -m "feat(platform): ..."
+git push
 ```
 
-> S1 阶段仅保证骨架与最小链路可运行，不承诺完整业务功能。
+完成后通知 M 检查与集成。M 会将业务提交 cherry-pick 到 main；随后执行：
 
-## 9. 当前阶段与风险
+```bash
+git fetch origin && git merge origin/main
+```
 
-- 阶段：S1 初始化与可行性验证。
-- 已知风险：核心指标可获得性、企业数据合规性、样本长度不足、多源口径不一致、赛题信息未定。
-- 风险登记与应对见 `docs/RISKS.md`；技术决策见 `docs/DECISIONS.md`。
+根 README 冲突时保留本看板，公共内容以 main 为准。禁止 `push --force`，禁止直接推 main。
 
-## 10. 文档索引
+## 9. 报告格式
 
-`docs/PROJECT_CHARTER.md` · `docs/REQUIREMENTS.md` · `docs/ARCHITECTURE.md` · `docs/ROADMAP.md` · `docs/DEVELOPMENT_RULES.md` · `docs/DATA_SOURCES.md` · `docs/DECISIONS.md` · `docs/RISKS.md`
-
-契约：`contracts/data_contract.md` · `contracts/model_contract.md` · `contracts/api_contract.md`
+任务编号 / 状态（PASS/PARTIAL/BLOCKED）/ 改动文件 / 复现命令 / 实际测试结果 / 证据路径或来源 / 提交 SHA / 风险 / 下一阶段建议。
